@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.student</groupId>
+  <artifactId>student-crud</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>war</packaging>
+
+  <name>student-crud Maven Webapp</name>
+  <!-- FIXME change it to the project's website -->
+  <url>http://www.example.com</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+
+    <!-- Change your server port right here anytime -->
+    <app.port>8095</app.port>
+    <jetty.version>12.0.16</jetty.version>
+  </properties>
+
+    <dependencies>
+        <!-- 1. Jakarta Servlet 6.0 API
+             "provided" means Apache Tomcat 10.1 already supplies this JAR at runtime,
+             so Maven must NOT bundle a duplicate copy inside WEB-INF/lib. -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 2. JSTL 3.0 API + GlassFish implementation
+             Gives JSPs access to <c:forEach>, <c:out>, <c:if>, and <c:url> tags
+             using the Jakarta EE 10 namespace (uri="jakarta.tags.core"). -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <version>3.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.web</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+            <version>3.0.1</version>
+        </dependency>
+
+        <!-- 3. MySQL Connector/J JDBC Driver
+             Translates Java JDBC calls (DriverManager / PreparedStatement) into
+             MySQL network protocol packets. Bundled inside WEB-INF/lib. -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.4.0</version>
+        </dependency>
+    </dependencies>
+
+  <build>
+    <finalName>student-crud</finalName>
+    <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.eclipse.jetty.ee10</groupId>
+                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <version>${jetty.version}</version>
+                <configuration>
+                    <!-- Auto-check for changes every 2 seconds and reload automatically -->
+                    <scan>2</scan>
+
+                    <!-- Run at http://localhost:8092/student-crud/students -->
+                    <webApp>
+                        <contextPath>/student-crud</contextPath>
+                    </webApp>
+
+                    <!-- Port controlled by <app.port> above (or -Dapp.port=9090) -->
+                    <httpConnector>
+                        <port>${app.port}</port>
+                    </httpConnector>
+                </configuration>
+                <dependencies>
+                    <!-- Enables JSP + JSTL 3.0 without adding Jetty JARs to your WAR -->
+                    <dependency>
+                        <groupId>org.eclipse.jetty.ee10</groupId>
+                        <artifactId>jetty-ee10-apache-jsp</artifactId>
+                        <version>${jetty.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
+    </pluginManagement>
+  </build>
+</project>
